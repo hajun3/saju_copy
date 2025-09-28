@@ -148,13 +148,13 @@ export default function QuestionFlow({
 
   if (loading && !currentQuestion) {
     return (
-      <div className="bg-white rounded-xl shadow-lg p-8">
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
-          <h3 className="text-lg font-semibold text-gray-800 mb-2">
+          <div className="w-12 h-12 border-2 border-gray-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
+          <h3 className="text-lg font-medium text-gray-900 mb-2">
             사주 정보를 분석하고 있습니다...
           </h3>
-          <p className="text-gray-600">
+          <p className="text-gray-600 text-sm">
             사주팔자를 계산하고 오행을 분석하고 있어요
           </p>
         </div>
@@ -164,14 +164,16 @@ export default function QuestionFlow({
 
   if (error) {
     return (
-      <div className="bg-white rounded-xl shadow-lg p-8">
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
         <div className="text-center">
-          <div className="text-red-600 text-4xl mb-4">⚠️</div>
-          <h3 className="text-lg font-semibold text-gray-800 mb-2">오류 발생</h3>
-          <p className="text-red-600 mb-4">{error}</p>
+          <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-red-600 text-xl">⚠️</span>
+          </div>
+          <h3 className="text-lg font-medium text-gray-900 mb-2">오류 발생</h3>
+          <p className="text-red-600 mb-4 text-sm">{error}</p>
           <button
             onClick={() => window.location.reload()}
-            className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+            className="px-6 py-3 bg-red-600 text-white rounded-xl hover:bg-red-700 transition-colors active:scale-95"
           >
             다시 시도하기
           </button>
@@ -181,10 +183,10 @@ export default function QuestionFlow({
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-8">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
       <div className="mb-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-2xl font-bold text-gray-800">심층 분석 질문</h2>
+          <h2 className="text-xl font-semibold text-gray-900">심층 분석 질문</h2>
           <div className="text-sm text-gray-500">
             {answers.length + 1}/3 질문
           </div>
@@ -200,9 +202,9 @@ export default function QuestionFlow({
           <span>진행 상황</span>
           <span>{Math.round(((answers.length + 1) / 3) * 100)}%</span>
         </div>
-        <div className="w-full bg-gray-200 rounded-full h-2">
+        <div className="w-full bg-gray-200 rounded-full h-1">
           <div 
-            className="bg-gradient-to-r from-purple-500 to-indigo-500 h-2 rounded-full transition-all duration-300"
+            className="bg-blue-600 h-1 rounded-full transition-all duration-300"
             style={{ width: `${((answers.length + 1) / 3) * 100}%` }}
           ></div>
         </div>
@@ -213,9 +215,9 @@ export default function QuestionFlow({
         <div className="mb-6 space-y-4">
           <h3 className="font-medium text-gray-700">이전 답변</h3>
           {answers.map((answer, index) => (
-            <div key={index} className="bg-gray-50 rounded-lg p-4">
+            <div key={index} className="bg-gray-50 rounded-xl p-4">
               <div className="text-sm text-gray-600 mb-2">질문 {index + 1}</div>
-              <div className="text-gray-800">{answer}</div>
+              <div className="text-gray-900 text-sm">{answer}</div>
             </div>
           ))}
         </div>
@@ -224,11 +226,11 @@ export default function QuestionFlow({
       {/* 현재 질문 */}
       {currentQuestion && (
         <div className="mb-6">
-          <div className="bg-purple-50 border border-purple-200 rounded-lg p-6">
-            <h3 className="font-medium text-purple-800 mb-3">
+          <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6">
+            <h3 className="font-medium text-blue-900 mb-3">
               질문 {answers.length + 1}
             </h3>
-            <p className="text-purple-700 text-lg leading-relaxed">
+            <p className="text-blue-800 text-base leading-relaxed">
               {currentQuestion}
             </p>
           </div>
@@ -242,7 +244,7 @@ export default function QuestionFlow({
           onChange={(e) => setCurrentAnswer(e.target.value)}
           placeholder="답변을 자세히 적어주세요..."
           rows={4}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+          className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-gray-50 resize-none"
           disabled={loading}
         />
         <div className="flex justify-between items-center mt-2">
@@ -256,11 +258,11 @@ export default function QuestionFlow({
       </div>
 
       {/* 버튼들 */}
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="space-y-3">
         <button
           onClick={handleAnswerSubmit}
           disabled={loading || !currentAnswer.trim()}
-          className="flex-1 px-6 py-3 bg-purple-600 text-white font-medium rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
+          className="w-full px-6 py-3 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed active:scale-95"
         >
           {loading ? '처리 중...' : '답변 완료'}
         </button>
@@ -268,7 +270,7 @@ export default function QuestionFlow({
         {showDirectOption && (
           <button
             onClick={handleDirectProceed}
-            className="flex-1 px-6 py-3 bg-gray-600 text-white font-medium rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors"
+            className="w-full px-6 py-3 bg-gray-100 text-gray-700 font-medium rounded-xl hover:bg-gray-200 transition-colors active:scale-95"
           >
             바로 결과 받기
           </button>

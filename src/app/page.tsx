@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { v4 as uuidv4 } from 'uuid';
 import { ExpertType } from '@/types/saju';
-import { saveSajuBirthDate, getSajuBirthDate, clearSajuData, hasSavedBirthDate, getSavedBirthDateSummary } from '@/utils/storage';
+import { saveSajuBirthDate, getSajuBirthDate, clearSajuData, hasSavedBirthDate, getSavedBirthDateSummary, getSavedSajuSummary, getSavedSajuData, saveSajuData } from '@/utils/storage';
 import BirthInputForm from '@/components/BirthInputForm';
 import ExpertSelection from '@/components/ExpertSelection';
 import ConcernInput from '@/components/ConcernInput';
@@ -176,6 +176,24 @@ export default function Home() {
   const handleQuestionFlowComplete = (dialogueHistory: Record<string, unknown>, sajuData: Record<string, unknown>) => {
     const newData = { ...appData, dialogueHistory, sajuData };
     setAppData(newData);
+    
+    // 사주 데이터를 로컬 스토리지에 저장
+    if (appData.birthDate && sajuData.bazi) {
+      try {
+        const bazi = sajuData.bazi as any;
+        saveSajuData(appData.birthDate, {
+          year: { stem: bazi.year.stem, branch: bazi.year.branch },
+          month: { stem: bazi.month.stem, branch: bazi.month.branch },
+          day: { stem: bazi.day.stem, branch: bazi.day.branch },
+          hour: { stem: bazi.hour.stem, branch: bazi.hour.branch },
+          dayMaster: sajuData.dayMaster as string,
+          strength: sajuData.strength as "신강" | "신약"
+        });
+      } catch (error) {
+        console.warn('사주 데이터 저장 실패:', error);
+      }
+    }
+    
     navigateToState('generating-report');
     generateFinalReport(dialogueHistory, sajuData, newData);
   };
@@ -240,46 +258,50 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-indigo-100">
-      <div className="container mx-auto px-4 py-8">
-        <header className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-800 mb-4">
-            AI 사주 상담
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-sm mx-auto px-4 py-6 sm:max-w-md sm:px-6">
+        <header className="text-center mb-6">
+          <h1 className="text-xl font-semibold text-gray-900 mb-2 sm:text-2xl">
+            사주 상담
           </h1>
-          <p className="text-lg text-gray-600">
-            전문 AI 에이전트가 제공하는 맞춤형 사주 분석
+          <p className="text-sm text-gray-600 leading-relaxed sm:text-base">
+            AI가 당신의 사주를 분석하고<br />맞춤형 조언을 제공합니다
           </p>
         </header>
 
-        <main className="max-w-4xl mx-auto">
+        <main>
           {/* 저장된 데이터 프롬프트 */}
           {showSavedDataPrompt && (
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
-              <div className="flex items-start">
-                <div className="text-blue-600 text-2xl mr-4">💾</div>
-                <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-blue-800 mb-2">
-                    저장된 사주 정보가 있습니다
-                  </h3>
-                  <p className="text-blue-700 mb-4">
-                    {getSavedBirthDateSummary()}의 사주 정보가 저장되어 있습니다.
-                    이 정보로 새로운 상담을 시작하시겠습니까?
-                  </p>
-                  <div className="flex gap-3">
-                    <button
-                      onClick={loadSavedBirthDate}
-                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                    >
-                      저장된 정보로 시작하기
-                    </button>
-                    <button
-                      onClick={startFresh}
-                      className="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors"
-                    >
-                      새로 시작하기
-                    </button>
-                  </div>
+            <div className="bg-white rounded-2xl p-6 mb-6 shadow-sm border border-gray-100">
+              <div className="text-center mb-4">
+                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <span className="text-blue-600 text-xl">💾</span>
                 </div>
+                <h3 className="text-lg font-medium text-gray-900 mb-3">
+                  저장된 사주 정보
+                </h3>
+                <div className="bg-gray-50 rounded-xl p-4 mb-4">
+                  <pre className="text-gray-700 text-sm whitespace-pre-line font-mono">
+                    {getSavedSajuSummary() || getSavedBirthDateSummary()}
+                  </pre>
+                </div>
+                <p className="text-gray-600 text-sm">
+                  이 정보로 새로운 상담을 시작하시겠습니까?
+                </p>
+              </div>
+              <div className="space-y-3">
+                <button
+                  onClick={loadSavedBirthDate}
+                  className="w-full py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors active:scale-95"
+                >
+                  저장된 정보로 시작하기
+                </button>
+                <button
+                  onClick={startFresh}
+                  className="w-full py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-colors active:scale-95"
+                >
+                  새로 시작하기
+                </button>
               </div>
             </div>
           )}
@@ -289,28 +311,33 @@ export default function Home() {
             <div className="mb-6">
               <button
                 onClick={goBack}
-                className="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                className="flex items-center px-3 py-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors active:scale-95"
               >
-                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
-                이전으로
+                이전
               </button>
             </div>
           )}
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-              <div className="flex items-center">
-                <div className="text-red-600 font-medium">오류 발생</div>
+            <div className="bg-red-50 rounded-2xl p-4 mb-6 border border-red-100">
+              <div className="flex items-start">
+                <div className="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                  <span className="text-red-600 text-sm">⚠️</span>
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-red-900 font-medium text-sm">오류가 발생했습니다</h3>
+                  <p className="text-red-700 text-sm mt-1">{error}</p>
+                  <button
+                    onClick={handleRestart}
+                    className="mt-3 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors active:scale-95 text-sm font-medium"
+                  >
+                    다시 시작하기
+                  </button>
+                </div>
               </div>
-              <div className="text-red-700 mt-2">{error}</div>
-              <button
-                onClick={handleRestart}
-                className="mt-3 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
-              >
-                다시 시작하기
-              </button>
             </div>
           )}
 

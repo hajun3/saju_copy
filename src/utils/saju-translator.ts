@@ -170,3 +170,19 @@ export function enhanceSajuReport(report: string): string {
   
   return enhancedReport;
 }
+
+/**
+ * 사주팔자를 한글로 번역하여 표시
+ */
+export function formatSajuPillars(year: string, month: string, day: string, hour: string): string {
+  const translatePillar = (pillar: string) => {
+    if (pillar.length !== 2) return pillar;
+    const stem = pillar[0];
+    const branch = pillar[1];
+    const stemKr = heavenlyStems[stem]?.korean || stem;
+    const branchKr = earthlyBranches[branch]?.korean || branch;
+    return `${stem}${branch}(${stemKr}${branchKr})`;
+  };
+
+  return `${translatePillar(year)} ${translatePillar(month)} ${translatePillar(day)} ${translatePillar(hour)}`;
+}

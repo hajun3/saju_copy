@@ -49,28 +49,28 @@ export default function ResultDisplay({
   return (
     <div className="space-y-6">
       {/* 헤더 */}
-      <div className="bg-white rounded-xl shadow-lg p-6">
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
         <div className="text-center">
-          <div className={`inline-flex items-center justify-center w-16 h-16 rounded-full ${info.bgColor} border-2 border-gray-200 mb-4`}>
-            <span className="text-2xl">{info.icon}</span>
+          <div className="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-3">
+            <span className="text-xl">{info.icon}</span>
           </div>
-          <h1 className="text-2xl font-bold text-gray-800 mb-2">
+          <h1 className="text-xl font-semibold text-gray-900 mb-1">
             {expertType} 상담 결과
           </h1>
-          <p className="text-gray-600">
+          <p className="text-gray-600 text-sm">
             전문 AI가 분석한 맞춤형 사주 리포트입니다
           </p>
         </div>
       </div>
 
       {/* 리포트 내용 */}
-      <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         <div className="p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-gray-800">상세 분석 리포트</h2>
+            <h2 className="text-lg font-medium text-gray-900">상세 분석 리포트</h2>
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="text-sm text-purple-600 hover:text-purple-700 font-medium"
+              className="text-sm text-blue-600 hover:text-blue-700 font-medium"
             >
               {isExpanded ? '접기' : '전체 보기'}
             </button>
@@ -92,7 +92,7 @@ export default function ResultDisplay({
           <div className="px-6 pb-6">
             <button
               onClick={() => setIsExpanded(true)}
-              className="w-full py-2 text-purple-600 hover:text-purple-700 font-medium text-sm border border-purple-200 rounded-lg hover:bg-purple-50 transition-colors"
+              className="w-full py-3 text-blue-600 hover:text-blue-700 font-medium text-sm bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors active:scale-95"
             >
               전체 리포트 보기
             </button>
@@ -101,20 +101,20 @@ export default function ResultDisplay({
       </div>
 
       {/* 액션 버튼들 */}
-      <div className="bg-white rounded-xl shadow-lg p-6">
-        <h3 className="text-lg font-semibold text-gray-800 mb-4">다음 단계</h3>
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <h3 className="text-lg font-medium text-gray-900 mb-4">다음 단계</h3>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-3">
           {canStartChat ? (
             <button
               onClick={onStartChat}
-              className="flex items-center justify-center px-6 py-4 bg-purple-600 text-white font-medium rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-colors"
+              className="w-full flex items-center justify-center px-6 py-3 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 transition-colors active:scale-95"
             >
               <span className="mr-2">💬</span>
               추가 상담하기
             </button>
           ) : (
-            <div className="flex items-center justify-center px-6 py-4 bg-gray-300 text-gray-500 font-medium rounded-lg cursor-not-allowed">
+            <div className="w-full flex items-center justify-center px-6 py-3 bg-gray-100 text-gray-500 font-medium rounded-xl cursor-not-allowed">
               <span className="mr-2">💬</span>
               추가 상담 불가
               <div className="ml-2 group relative">
@@ -128,7 +128,7 @@ export default function ResultDisplay({
 
           <button
             onClick={onRestart}
-            className="flex items-center justify-center px-6 py-4 bg-gray-600 text-white font-medium rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors"
+            className="w-full flex items-center justify-center px-6 py-3 bg-gray-100 text-gray-700 font-medium rounded-xl hover:bg-gray-200 transition-colors active:scale-95"
           >
             <span className="mr-2">🔄</span>
             새로운 상담 시작

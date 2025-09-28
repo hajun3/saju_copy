@@ -18,27 +18,19 @@ export default function LoadingIndicator({ state }: LoadingIndicatorProps) {
   const message = loadingMessages[state as keyof typeof loadingMessages] || '처리 중입니다...';
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-8">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
       <div className="text-center">
         {/* 깔끔한 로딩 애니메이션 */}
         <div className="mb-6">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-full mb-4">
-            <div className="text-2xl animate-bounce">🔮</div>
+          <div className="inline-flex items-center justify-center w-12 h-12 bg-blue-50 rounded-full mb-4">
+            <div className="w-6 h-6 border-2 border-gray-200 border-t-blue-600 rounded-full animate-spin"></div>
           </div>
         </div>
 
         {/* 로딩 메시지 */}
-        <h3 className="text-lg font-medium text-gray-800 mb-6">
+        <h3 className="text-lg font-medium text-gray-900 mb-4">
           {message}
         </h3>
-
-        {/* 심플한 프로그레스 바 */}
-        <div className="max-w-xs mx-auto mb-6">
-          <div className="w-full bg-gray-100 rounded-full h-1">
-            <div className="bg-gradient-to-r from-blue-400 to-indigo-500 h-1 rounded-full animate-pulse" 
-                 style={{ width: '65%' }}></div>
-          </div>
-        </div>
 
         {/* 상태별 메시지 */}
         <div className="text-sm text-gray-600">

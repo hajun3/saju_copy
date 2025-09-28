@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ExpertType } from '@/types/saju';
+import { getSavedSajuSummary, hasSavedBirthDate } from '@/utils/storage';
 
 interface ConcernInputProps {
   expertType: ExpertType;
@@ -74,6 +75,8 @@ const expertInfo = {
 export default function ConcernInput({ expertType, onSubmit }: ConcernInputProps) {
   const [concern, setConcern] = useState('');
   const [selectedExample, setSelectedExample] = useState<string | null>(null);
+  const savedSummary = getSavedSajuSummary();
+  const hasSavedData = hasSavedBirthDate();
   
   const info = expertInfo[expertType];
 
@@ -94,22 +97,40 @@ export default function ConcernInput({ expertType, onSubmit }: ConcernInputProps
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-8">
-      <div className="text-center mb-8">
-        <div className={`inline-flex items-center justify-center w-16 h-16 rounded-full ${info.bgColor} ${info.borderColor} border-2 mb-4`}>
-          <span className="text-2xl">{info.icon}</span>
+    <div className="space-y-4">
+      {/* 저장된 사주 정보 표시 */}
+      {hasSavedData && savedSummary && (
+        <div className="bg-blue-50 rounded-2xl p-4 border border-blue-100">
+          <div className="flex items-start">
+            <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+              <span className="text-blue-600 text-sm">📅</span>
+            </div>
+            <div className="flex-1">
+              <h3 className="text-sm font-medium text-blue-900 mb-2">저장된 사주 정보</h3>
+              <pre className="text-blue-800 text-xs whitespace-pre-line font-mono leading-relaxed">
+                {savedSummary}
+              </pre>
+            </div>
+          </div>
         </div>
-        <h2 className="text-2xl font-bold text-gray-800 mb-2">
-          {expertType} 상담
-        </h2>
-        <p className="text-gray-600">
-          현재 고민이나 궁금한 점을 자세히 알려주세요
-        </p>
-      </div>
+      )}
+
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <div className="text-center mb-6">
+          <div className="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-3">
+            <span className="text-xl">{info.icon}</span>
+          </div>
+          <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            {expertType} 상담
+          </h2>
+          <p className="text-gray-600 text-sm">
+            현재 고민이나 궁금한 점을 자세히 알려주세요
+          </p>
+        </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-3">
+          <label className="block text-sm font-medium text-gray-900 mb-3">
             고민 내용 *
           </label>
           <textarea
@@ -117,7 +138,7 @@ export default function ConcernInput({ expertType, onSubmit }: ConcernInputProps
             onChange={(e) => setConcern(e.target.value)}
             placeholder={`${expertType}와 관련된 고민을 구체적으로 적어주세요...`}
             rows={5}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+            className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-gray-50 resize-none"
             maxLength={500}
           />
           <div className="flex justify-between items-center mt-2">
@@ -156,15 +177,16 @@ export default function ConcernInput({ expertType, onSubmit }: ConcernInputProps
           <button
             type="submit"
             disabled={concern.trim().length < 10}
-            className="px-8 py-3 bg-purple-600 text-white font-medium rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
+            className="w-full px-8 py-3 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed active:scale-95"
           >
             상담 시작하기
           </button>
         </div>
       </form>
 
-      <div className="mt-6 text-xs text-gray-500 text-center">
-        <p>입력하신 내용은 개인화된 상담을 위해서만 사용됩니다.</p>
+        <div className="mt-6 text-xs text-gray-500 text-center">
+          <p>입력하신 내용은 개인화된 상담을 위해서만 사용됩니다.</p>
+        </div>
       </div>
     </div>
   );
