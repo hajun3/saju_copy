@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { v4 as uuidv4 } from 'uuid';
 import { ExpertType } from '@/types/saju';
-import { saveSajuBirthDate, getSajuBirthDate, clearSajuData, hasSavedBirthDate, getSavedBirthDateSummary, getSavedSajuSummary, getSavedSajuData, saveSajuData } from '@/utils/storage';
+import { saveSajuBirthDate, getSajuBirthDate, clearSajuData, hasSavedBirthDate, getSavedBirthDateSummary, getSavedSajuSummary, saveSajuData } from '@/utils/storage';
 import BirthInputForm from '@/components/BirthInputForm';
 import ExpertSelection from '@/components/ExpertSelection';
 import ConcernInput from '@/components/ConcernInput';
@@ -33,7 +33,7 @@ interface AppData {
 }
 
 export default function Home() {
-  const router = useRouter();
+  const _router = useRouter();
   const [state, setState] = useState<AppState>('birth-input');
   const [stateHistory, setStateHistory] = useState<AppState[]>(['birth-input']);
   const [appData, setAppData] = useState<AppData>({
@@ -83,7 +83,7 @@ export default function Home() {
     return () => {
       window.removeEventListener('popstate', handlePopState);
     };
-  }, [stateHistory]);
+  }, [stateHistory]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const navigateToState = (newState: AppState) => {
     const newHistory = [...stateHistory, newState];
@@ -132,7 +132,7 @@ export default function Home() {
       setAppData(newAppData);
       
       // 전문가 선택 화면으로 바로 이동
-      const newHistory = ['birth-input', 'expert-selection'];
+      const newHistory: AppState[] = ['birth-input', 'expert-selection'];
       setStateHistory(newHistory);
       setState('expert-selection');
       
@@ -180,7 +180,7 @@ export default function Home() {
     // 사주 데이터를 로컬 스토리지에 저장
     if (appData.birthDate && sajuData.bazi) {
       try {
-        const bazi = sajuData.bazi as any;
+        const bazi = sajuData.bazi as Record<string, { stem: string; branch: string }>;
         saveSajuData(appData.birthDate, {
           year: { stem: bazi.year.stem, branch: bazi.year.branch },
           month: { stem: bazi.month.stem, branch: bazi.month.branch },

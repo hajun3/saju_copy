@@ -192,7 +192,7 @@ export class SajuDataAnalyzer implements BaseAgent<Agent1Input, Agent1Output> {
     return supportingRelations[dayElement].includes(monthElement) || dayElement === monthElement;
   }
 
-  private analyzeTenGods(bazi: Bazi, dayMaster: string): TenGods {
+  private analyzeTenGods(_bazi: Bazi, _dayMaster: string): TenGods {
     // 십신 분석 - 기본적인 구현
     // 실제로는 더 정교한 십신 계산이 필요
     const tenGods: TenGods = {};

@@ -184,7 +184,13 @@ export function getSavedSajuSummary(): string | null {
   // 저장된 사주 데이터가 있으면 사용, 없으면 생년월일로 계산
   let sajuInfo = data.sajuData;
   if (!sajuInfo) {
-    sajuInfo = calculateSajuFromBirthDate(data.birthDate);
+    const calculated = calculateSajuFromBirthDate(data.birthDate);
+    if (calculated) {
+      sajuInfo = {
+        ...calculated,
+        strength: "신약" as const // 기본값
+      };
+    }
   }
   
   if (sajuInfo) {
